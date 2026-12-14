@@ -183,17 +183,19 @@ def solve_batch(data):
 
 
 def main():
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = []
     try:
-        names = [x for x in os.listdir("/input") if x.endswith(".in")]
+        names = [x for x in os.listdir(in_dir) if x.endswith(".in")]
     except OSError:
         names = []
     if names:
         name = sorted(names)[0]
-        with open("/input/" + name, "rb") as fh:
+        with open(in_dir + "/" + name, "rb") as fh:
             data = fh.read()
         answers = solve_batch(data)
-        out = "/output/" + name[:-3] + ".out"
+        out = out_dir + "/" + name[:-3] + ".out"
         with open(out, "w") as fh:
             fh.write("\n".join(map(str, answers)))
             if answers:
